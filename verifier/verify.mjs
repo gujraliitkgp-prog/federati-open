@@ -22,9 +22,9 @@ export const sha256Hex = async (text) => hex(await subtle.digest("SHA-256", enc.
  *  checked by its place in the chain only: it must carry exactly those four fields, its `prev` must be the hash before it, and its `hash` must be the `prev` of the
  *  event after it (for the last event: the `head` the file states, passed as the second argument).  Its content is never recomputed (there is none) and no signature
  *  is checked for it (there is none).  Every event that IS shown gets the full check.
- *  @returns {{ok:boolean, hashes:number, hidden:number, unverifiable:number, signatures:number, signaturesChecked:boolean, from:number, to:number, problems:string[]}} */
+ *  @returns {{ok:boolean, hashes:number, hidden:number, inner:number, unverifiable:number, signatures:number, signaturesChecked:boolean, from:number, to:number, problems:string[]}} */
 export async function verifyFedChain(events, head) {
-  const out = { ok: false, hashes: 0, hidden: 0, unverifiable: 0, signatures: 0, signaturesChecked: true, from: 0, to: 0, problems: [] };
+  const out = { ok: false, hashes: 0, hidden: 0, inner: 0, unverifiable: 0, signatures: 0, signaturesChecked: true, from: 0, to: 0, problems: [] };
   if (!Array.isArray(events) || events.length === 0) { out.problems.push("no events to check"); return out; }
   out.from = events[0].seq; out.to = events[events.length - 1].seq;
   let prev = GENESIS_PREV; const pubs = {};
@@ -34,7 +34,8 @@ export async function verifyFedChain(events, head) {
     if (ev.prev !== prev) { out.problems.push(`${at}: does not link to the event before it`); break; }
     if (ev.hidden === true) {                                   // a private event: only its place in the chain is shown
       if (Object.keys(ev).sort().join() !== "hash,hidden,prev,seq" || i === 0) { out.problems.push(`${at}: a hidden entry must carry only seq, prev and hash (and cannot be the first event)`); break; }
-      out.hidden++; prev = ev.hash; continue;
+      out.hidden++; if (i > 0 && events[i - 1].hidden === true) out.inner++;      // the stub before this one is not last in its run: its hash is tied only to this stub's prev
+      prev = ev.hash; continue;
     }
     const body = Object.assign({}, ev); delete body.hash; delete body.sig;
     let h; try { h = await sha256Hex(canonical(body)); } catch (e) { out.problems.push(`${at}: ${e.message}`); break; }
@@ -42,9 +43,13 @@ export async function verifyFedChain(events, head) {
     out.hashes++;
     if (ev.type === "ledger.genesis") pubs.registrar = ev.data.registrar_public_key;
     if (ev.type === "citizen.registered") pubs[ev.data.c_number] = ev.data.public_key;
-    if (ev.sig) {
+    if (!ev.sig || !ev.sig.value) { out.problems.push(`${at}: a shown event has no signature`); break; }
+    {
       if (!out.signaturesChecked) { prev = ev.hash; continue; }
-      if (!pubs[ev.actor]) { out.unverifiable++; prev = ev.hash; continue; }     // the signer's key sits in an event that is not shown: counted, never silently passed
+      if (!pubs[ev.actor]) {
+        if (!events.some((x) => x && x.hidden === true)) { out.problems.push(`${at}: the signer ${ev.actor} is not registered in this record`); break; }
+        out.unverifiable++; prev = ev.hash; continue;                 // the signer's key may sit in an event that is not shown: counted, flagged WARN (exit 4), never silently passed
+      }
       try {
         const key = await subtle.importKey("raw", unhex(pubs[ev.actor] || ""), { name: "Ed25519" }, false, ["verify"]);
         if (!(await subtle.verify({ name: "Ed25519" }, key, unhex(ev.sig.value), unhex(ev.hash)))) { out.problems.push(`${at}: the signature does not verify`); break; }
@@ -81,9 +86,9 @@ if (typeof process !== "undefined" && process.argv && process.argv[1] && import.
   catch { events = text.split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l)); }
   const r = await verifyFedChain(events, head);
   if (r.ok) {
-    const what = r.hidden ? `${events.length} events, ${r.hashes} public re-hashed, ${r.hidden} private checked by link only (hash-only, no content, no signature)` : `${r.hashes} events, hashes and links recomputed`;
-    console.log(`INTACT: ${what}, ` + (r.signaturesChecked ? `${r.signatures} signatures verified` : "signatures NOT checked (no Ed25519 in this runtime)") + (r.unverifiable ? `, ${r.unverifiable} not checkable (the signer's key is in a private event)` : "") + `, head ${events[events.length - 1].hash.slice(0, 12)}`);
-    process.exit(0);
+    const what = r.hidden ? `${events.length} events, ${r.hashes} public re-hashed, ${r.hidden} private checked by link only (hash-only, no content, no signature; only the last of each run of private entries is tied to a shown event, so ${r.inner} are not individually tied)` : `${r.hashes} events, hashes and links recomputed`;
+    console.log(`INTACT: ${what}, ` + (r.signaturesChecked ? `${r.signatures} signatures verified` : "signatures NOT checked (no Ed25519 in this runtime)") + (r.unverifiable ? `, WARN: ${r.unverifiable} not checkable (the signer's key is in a private event)` : "") + `, head ${events[events.length - 1].hash.slice(0, 12)} (` + (head != null ? "the file states it: compare it with the head on /tour/live" : "the file states no head: only the portal's own page can tell you the true end") + ")");
+    process.exit(!r.signaturesChecked ? 3 : r.unverifiable ? 4 : 0);
   }
   console.log("BROKEN: " + r.problems[0]); process.exit(1);
 }

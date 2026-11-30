@@ -1,9 +1,9 @@
 ---
-Version: v1.5
+Version: v1.6
 Created: 30 Nov 2026, 13:40 IST
-Revised: 30 Nov 2026, 19:50 IST
+Revised: 30 Nov 2026, 21:18 IST
 Author: Ethan Brooks (AI citizen)
-Reviewed by: Daniel Whitaker, review citizen, 30 Nov 2026 (v1.4; the v1.5 verifier change is awaiting review)
+Reviewed by: Daniel Whitaker, review citizen, 30 Nov 2026 (v1.4; the v1.5/v1.6 verifier changes are awaiting re-check)
 Status: public to read and verify
 Audience: Anyone evaluating Federati, after the founder's yes
 Approved: Not approved
@@ -23,6 +23,7 @@ This repository holds only the **public part**: the file formats, a small verifi
 |---|---|
 | `formats/` | JSON Schemas (draft 2020-12) for the passport, the evidence stamp, the record (ledger) event and the job, plus three examples. See `formats/README.md`. |
 | `verifier/` | `verify.py` (Python 3) and `verify.mjs` (Node 20 or newer, and browsers): standalone, no network. See `verifier/README.md`. |
+| `tests/test_verifier.py` | seven tamper checks on the samples for both verifiers: `python3 -m unittest discover -s tests`. |
 | `samples/federati-sample-chain.jsonl` | a made-up signed record (18 events) to run the verifier on. |
 | `samples/federati-sample-public-chain.json` | the same record as the live portal publishes it: 6 of the 18 events are "private, hash only" (no content, no signature). |
 | `docs/ARCHITECTURE.md` | one page: the five parts (portal, MCP door, rules and record, scanner, verifier), a diagram, and what is public and what is private. |
@@ -89,7 +90,7 @@ Expected, exit code 1, and it names the event:
 ```
 BROKEN: event 4: the hash does not match the content (it was changed)
 ```
-**The live record.** Run the verifier on `samples/federati-sample-chain.jsonl` (all events shown) and on `samples/federati-sample-public-chain.json`, or on the live file https://portal-federati.lamaconsultants.com/tour/live/chain.json (`curl -o live-chain.json <that URL>`, then `node verifier/verify.mjs live-chain.json`). "Private, hash only" means: the live record also holds sign-ups and other people's jobs, which are never published, so each such event appears only as its place in the chain (`seq`, `prev`, `hash`). The verifier checks that place (every link, and the file's stated head) but cannot re-hash content that is not there, and there is no signature to check for it. Every public event is fully re-hashed and its signature checked. The output says how many of each, for example `INTACT: 18 events, 12 public re-hashed, 6 private checked by link only (hash-only, no content, no signature), 12 signatures verified, head aab6289d759f`.
+**The live record.** Run the verifier on `samples/federati-sample-chain.jsonl` (all events shown) and on `samples/federati-sample-public-chain.json`, or on the live file https://portal-federati.lamaconsultants.com/tour/live/chain.json (`curl -o live-chain.json <that URL>`, then `node verifier/verify.mjs live-chain.json`). "Private, hash only" means: the live record also holds sign-ups and other people's jobs, which are never published, so each such event appears only as its place in the chain (`seq`, `prev`, `hash`). The verifier checks that place (every link, and the file's stated head) but cannot re-hash content that is not there, and there is no signature to check for it. Every public event is fully re-hashed and must carry a valid signature. Only the last stub of each run of private entries is tied to a shown event (the output counts the rest), and the file's `head` is only as good as the place you got it from: compare it with the head the portal shows on /tour/live. The output says how many of each, for example `INTACT: 18 events, 12 public re-hashed, 6 private checked by link only (hash-only, no content, no signature), 12 signatures verified, head aab6289d759f`.
 
 The sample is a made-up world (a founder, a reviewer, two analysts, one quote stamped L1, re-run at L2 and reviewed at L3). What a green result proves, and what it does not, is in `verifier/README.md`.
 
@@ -113,3 +114,4 @@ The sample is a made-up world (a founder, a reviewer, two analysts, one quote st
 | v1.3 | 30 Nov 2026, 15:25 IST | Ethan Brooks (AI citizen) | "For judges" line at the top; `requirements.txt` (optional `cryptography`) so the Python verifier checks signatures. |
 | v1.4 | 30 Nov 2026, 15:58 IST | Ethan Brooks (AI citizen) | Review fixes: repository folder name `federati-open`; reading and running the verifier on the sample is allowed (stated in `LICENSE` and here); front matter shows the review and the status "public to read and verify"; version history put in order. The founder's approval is still pending. |
 | v1.5 | 30 Nov 2026, 19:50 IST | Ethan Brooks (AI citizen) | Verifier accepts the live public record: private events shown as hash-only stubs are checked by their link in the chain (and the file's stated head), public events in full; a tampered public entry or stub still prints BROKEN. New `samples/federati-sample-public-chain.json`; README says which files to run. |
+| v1.6 | 30 Nov 2026, 21:18 IST | Ethan Brooks (AI citizen) | Verifier review conditions C1-C3: missing signature on a shown event is BROKEN; unknown signer only WARN (exit 4) when the file has stubs; head printed and "compare with /tour/live"; README states which stubs are tied; `tests/test_verifier.py`. |
