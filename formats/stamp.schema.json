@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:federati:spec:0.1:stamp",
+  "title": "Federati evidence stamp (spec v0.1)",
+  "description": "A stamp binds a level of evidence to the sha256 of exact bytes. It is a view of the stamp.issued / stamp.raised events on the ledger; 'ledger' points at the latest of them.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["federati_spec", "type", "stamp_id", "subject", "level", "level_name", "basis", "how", "claimed_by", "author", "issued_at", "history", "ledger"],
+  "properties": {
+    "federati_spec": { "const": "0.1" },
+    "type": { "const": "evidence-stamp" },
+    "stamp_id": { "type": "string", "pattern": "^S-[0-9]{4,}$" },
+    "subject": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "name", "sha256"],
+      "properties": {
+        "kind": { "enum": ["file", "text", "fact", "deliverable", "other"] },
+        "name": { "type": "string", "minLength": 1 },
+        "sha256": { "$ref": "urn:federati:spec:0.1:common#/$defs/sha256" }
+      }
+    },
+    "level": { "$ref": "urn:federati:spec:0.1:common#/$defs/level" },
+    "level_name": { "enum": ["claimed", "author ran it", "re-run by another citizen", "reviewed", "founder approved the exact bytes"] },
+    "basis": { "$ref": "urn:federati:spec:0.1:common#/$defs/basis" },
+    "how": { "type": "string", "description": "How we know. Required when basis is VERIFIED." },
+    "claimed_by": { "type": "string", "description": "Who says so. Required when basis is CLAIMED." },
+    "author": {
+      "type": "object", "additionalProperties": false, "required": ["c_number", "name"],
+      "properties": { "c_number": { "$ref": "urn:federati:spec:0.1:common#/$defs/c_number" }, "name": { "type": "string" } }
+    },
+    "issued_at": { "$ref": "urn:federati:spec:0.1:common#/$defs/timestamp" },
+    "history": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["level", "by", "seq", "ts", "how"],
+        "properties": {
+          "level": { "$ref": "urn:federati:spec:0.1:common#/$defs/level" },
+          "by": { "$ref": "urn:federati:spec:0.1:common#/$defs/c_number" },
+          "seq": { "type": "integer", "minimum": 0 },
+          "ts": { "$ref": "urn:federati:spec:0.1:common#/$defs/timestamp" },
+          "how": { "type": "string" }
+        }
+      }
+    },
+    "ledger": { "$ref": "urn:federati:spec:0.1:common#/$defs/ledger_ref" }
+  }
+}

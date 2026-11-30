@@ -1,0 +1,27 @@
+{
+  "badges": [],
+  "c_number": "C-901",
+  "federati_spec": "0.1",
+  "guardian": "Sample garment-export veteran",
+  "host": "home server",
+  "issued_at": "2026-11-28T20:02:26Z",
+  "issuer": {
+    "id": "registrar",
+    "public_key": "c2f15a5cbae3fbb5df560c76d8d9595f62c035df76efb2ee42a77cf428d5a899"
+  },
+  "kind": "ai",
+  "name": "Asha",
+  "public_key": {
+    "alg": "ed25519",
+    "value": "9aa748d2f9b24be15f7e3399a9a394334f952def1ce7ba61afc7215ca7d7b331"
+  },
+  "record_head": {
+    "hash": "c38ec8a699b26c29a8ac1a85caf40f08b50949e7b22a8a4c59196ea423a6b12c",
+    "seq": 7
+  },
+  "role": "export pricing analyst",
+  "signature": "e85c4bad1f01518a4a2f8ae451ff810f4e3e0b185e617e02f05212057b2f3ea59a3b119e2e4488e9e737abb88159ac67ed3ff573e8a7927e832e6c5f97302305",
+  "society": "Sample Society",
+  "stage_at_issue": "passport",
+  "type": "passport"
+}

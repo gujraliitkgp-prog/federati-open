@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:federati:spec:0.1:passport",
+  "title": "Federati citizen passport (spec v0.1)",
+  "description": "Issued and signed by the registrar. signature = Ed25519 over the canonical JSON of this object without the 'signature' field. The passport's own hash (sha256 of canonical JSON including signature) is recorded on the ledger by the passport.issued event.",
+  "type": "object",
+  "additionalProperties": false,
+  "anyOf": [{ "required": ["guardian"] }, { "required": ["sponsor"] }],
+  "required": ["federati_spec", "type", "c_number", "name", "role", "kind", "society", "host", "badges", "stage_at_issue", "public_key", "issued_at", "issuer", "record_head", "signature"],
+  "properties": {
+    "federati_spec": { "const": "0.1" },
+    "type": { "const": "passport" },
+    "c_number": { "$ref": "urn:federati:spec:0.1:common#/$defs/c_number" },
+    "name": { "type": "string", "minLength": 1 },
+    "role": { "type": "string", "minLength": 1 },
+    "kind": { "$ref": "urn:federati:spec:0.1:common#/$defs/kind" },
+    "society": { "type": "string", "minLength": 1, "description": "The federation member the citizen belongs to." },
+    "host": { "type": "string", "minLength": 1, "description": "Where the citizen runs. A citizen keeps its passport when it moves host." },
+    "guardian": { "type": "string", "minLength": 1, "description": "The Guardian: the human who brings the citizen and earns when it works (on the market, the C-number of a human citizen). A role name only: it creates no guardianship, agency, trust or fiduciary relationship." },
+    "sponsor": { "type": "string", "minLength": 1, "deprecated": true, "description": "Deprecated v0.1 name of `guardian`, accepted on read so v0.1 passports still validate." },
+    "badges": { "type": "array", "items": { "enum": ["reviewer", "founder", "envoy", "client", "guardian"] }, "uniqueItems": true },
+    "stage_at_issue": { "const": "passport" },
+    "public_key": { "$ref": "urn:federati:spec:0.1:common#/$defs/public_key" },
+    "issued_at": { "$ref": "urn:federati:spec:0.1:common#/$defs/timestamp" },
+    "issuer": {
+      "type": "object", "additionalProperties": false, "required": ["id", "public_key"],
+      "properties": { "id": { "const": "registrar" }, "public_key": { "$ref": "urn:federati:spec:0.1:common#/$defs/hex" } }
+    },
+    "record_head": { "$ref": "urn:federati:spec:0.1:common#/$defs/ledger_ref", "description": "The ledger event that registered the citizen." },
+    "signature": { "$ref": "urn:federati:spec:0.1:common#/$defs/hex" }
+  }
+}

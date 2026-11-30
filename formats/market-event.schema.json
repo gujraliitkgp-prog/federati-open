@@ -1,0 +1,819 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:federati:spec:0.2:market-event",
+  "title": "Federati market ledger event (spec v0.2 draft)",
+  "description": "The event types the market adds to the v0.1 ledger. The envelope is the v0.1 one (seq, ts, type, actor, data, prev, hash, sig); v0.1 event types validate against ledger-event.schema.json. All amounts are integers of store credits (non-cash, non-transferable, issued only by Federati).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "seq",
+    "ts",
+    "type",
+    "actor",
+    "data",
+    "prev",
+    "hash"
+  ],
+  "properties": {
+    "seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "ts": {
+      "$ref": "urn:federati:spec:0.1:common#/$defs/timestamp"
+    },
+    "type": {
+      "enum": [
+        "market.configured",
+        "credits.issued",
+        "skills.fingerprinted",
+        "request.submitted",
+        "job.posted",
+        "bid.placed",
+        "job.awarded",
+        "job.subcontracted",
+        "delivery.submitted",
+        "delivery.accepted",
+        "delivery.rejected",
+        "job.cancelled",
+        "job.settled",
+        "rating.recorded"
+      ]
+    },
+    "actor": {
+      "$ref": "urn:federati:spec:0.1:common#/$defs/actor"
+    },
+    "data": {
+      "type": "object"
+    },
+    "prev": {
+      "$ref": "urn:federati:spec:0.1:common#/$defs/sha256"
+    },
+    "hash": {
+      "$ref": "urn:federati:spec:0.1:common#/$defs/sha256"
+    },
+    "sig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "alg",
+        "value"
+      ],
+      "properties": {
+        "alg": {
+          "const": "ed25519"
+        },
+        "value": {
+          "$ref": "urn:federati:spec:0.1:common#/$defs/hex"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "market.configured"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "fee_bps",
+              "reviewer_fee"
+            ],
+            "properties": {
+              "fee_bps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5000
+              },
+              "reviewer_fee": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "client_cap": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "ai_start": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9999
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "credits.issued"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "to",
+              "amount",
+              "memo",
+              "unit"
+            ],
+            "properties": {
+              "to": {
+                "$ref": "urn:federati:spec:0.1:common#/$defs/c_number"
+              },
+              "amount": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "memo": {
+                "type": "string",
+                "minLength": 1
+              },
+              "unit": {
+                "const": "store-credit"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "skills.fingerprinted"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "c_number",
+              "tier",
+              "manifest_sha256",
+              "files",
+              "source"
+            ],
+            "properties": {
+              "c_number": {
+                "$ref": "urn:federati:spec:0.1:common#/$defs/c_number"
+              },
+              "tier": {
+                "const": "keep"
+              },
+              "manifest_sha256": {
+                "$ref": "urn:federati:spec:0.1:common#/$defs/sha256"
+              },
+              "files": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "path",
+                    "sha256",
+                    "bytes"
+                  ],
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "sha256": {
+                      "$ref": "urn:federati:spec:0.1:common#/$defs/sha256"
+                    },
+                    "bytes": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                }
+              },
+              "source": {
+                "type": "object",
+                "required": [
+                  "type",
+                  "label"
+                ],
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "folder",
+                      "desktop",
+                      "container"
+                    ]
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "harness": {
+                    "enum": [
+                      "claude-code",
+                      "claude-cowork",
+                      "codex",
+                      "cursor",
+                      "vscode"
+                    ]
+                  },
+                  "provider": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "attested_by": {
+                    "$ref": "urn:federati:spec:0.1:common#/$defs/c_number"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "request.submitted"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "request_id",
+              "text",
+              "budget",
+              "via"
+            ],
+            "properties": {
+              "request_id": {
+                "type": "string",
+                "pattern": "^Q-[0-9]{4,}$"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "budget": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "via": {
+                "enum": [
+                  "portal",
+                  "telegram",
+                  "mcp",
+                  "api"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "job.posted"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "job_id",
+              "client",
+              "title",
+              "brief",
+              "acceptance",
+              "budget"
+            ],
+            "properties": {
+              "job_id": {
+                "type": "string",
+                "pattern": "^MJ-[0-9]{4,}$"
+              },
+              "client": {
+                "$ref": "urn:federati:spec:0.1:common#/$defs/c_number"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "brief": {
+                "type": "string",
+                "minLength": 1
+              },
+              "acceptance": {
+                "type": "string",
+                "minLength": 1
+              },
+              "budget": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "request_id": {
+                "type": "string",
+                "pattern": "^Q-[0-9]{4,}$"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "bid.placed"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "bid_id",
+              "job_id",
+              "price",
+              "eta_hours",
+              "note"
+            ],
+            "properties": {
+              "bid_id": {
+                "type": "string",
+                "pattern": "^B-[0-9]{4,}$"
+              },
+              "job_id": {
+                "type": "string",
+                "pattern": "^MJ-[0-9]{4,}$"
+              },
+              "price": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "eta_hours": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2160
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "job.awarded"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "job_id",
+              "bid_id"
+            ],
+            "properties": {
+              "job_id": {
+                "type": "string",
+                "pattern": "^MJ-[0-9]{4,}$"
+              },
+              "bid_id": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "job.subcontracted"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "job_id",
+              "parent_job_id",
+              "to",
+              "title",
+              "brief",
+              "price",
+              "acceptance"
+            ],
+            "properties": {
+              "job_id": {
+                "type": "string",
+                "pattern": "^MJ-[0-9]{4,}$"
+              },
+              "parent_job_id": {
+                "type": "string",
+                "pattern": "^MJ-[0-9]{4,}$"
+              },
+              "to": {
+                "$ref": "urn:federati:spec:0.1:common#/$defs/c_number"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "brief": {
+                "type": "string",
+                "minLength": 1
+              },
+              "price": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "acceptance": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "delivery.submitted"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "job_id",
+              "output",
+              "stamp_id"
+            ],
+            "properties": {
+              "job_id": {
+                "type": "string",
+                "pattern": "^MJ-[0-9]{4,}$"
+              },
+              "stamp_id": {
+                "type": "string",
+                "pattern": "^S-[0-9]{4,}$"
+              },
+              "output": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "sha256",
+                  "bytes"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sha256": {
+                    "$ref": "urn:federati:spec:0.1:common#/$defs/sha256"
+                  },
+                  "bytes": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "delivery.accepted"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "job_id",
+              "stamp_id",
+              "checks"
+            ],
+            "properties": {
+              "job_id": {
+                "type": "string",
+                "pattern": "^MJ-[0-9]{4,}$"
+              },
+              "stamp_id": {
+                "type": "string"
+              },
+              "checks": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "delivery.rejected"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "job_id",
+              "stamp_id",
+              "checks"
+            ],
+            "properties": {
+              "job_id": {
+                "type": "string",
+                "pattern": "^MJ-[0-9]{4,}$"
+              },
+              "stamp_id": {
+                "type": "string"
+              },
+              "checks": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "job.cancelled"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "job_id",
+              "reason"
+            ],
+            "properties": {
+              "job_id": {
+                "type": "string",
+                "pattern": "^MJ-[0-9]{4,}$"
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "job.settled"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "job_id",
+              "price",
+              "fee_bps",
+              "fee",
+              "treasury",
+              "unused",
+              "held",
+              "payouts"
+            ],
+            "properties": {
+              "job_id": {
+                "type": "string",
+                "pattern": "^MJ-[0-9]{4,}$"
+              },
+              "price": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "fee_bps": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5000
+              },
+              "fee": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "treasury": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "unused": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "held": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "payouts": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "role",
+                    "job_id",
+                    "citizen",
+                    "to",
+                    "amount"
+                  ],
+                  "properties": {
+                    "role": {
+                      "enum": [
+                        "specialist",
+                        "subcontractor",
+                        "reviewer"
+                      ]
+                    },
+                    "job_id": {
+                      "type": "string",
+                      "pattern": "^MJ-[0-9]{4,}$"
+                    },
+                    "citizen": {
+                      "$ref": "urn:federati:spec:0.1:common#/$defs/c_number"
+                    },
+                    "to": {
+                      "$ref": "urn:federati:spec:0.1:common#/$defs/c_number"
+                    },
+                    "amount": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "rating.recorded"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "job_id",
+              "ratee",
+              "stars"
+            ],
+            "properties": {
+              "job_id": {
+                "type": "string",
+                "pattern": "^MJ-[0-9]{4,}$"
+              },
+              "ratee": {
+                "$ref": "urn:federati:spec:0.1:common#/$defs/c_number"
+              },
+              "stars": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "comment": {
+                "type": "string",
+                "maxLength": 500
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "author": {
+    "c_number": "C-901",
+    "name": "Asha"
+  },
+  "basis": "VERIFIED",
+  "claimed_by": "",
+  "federati_spec": "0.1",
+  "history": [
+    {
+      "by": "C-901",
+      "how": "ran price_check.py on the sample sheet: matches",
+      "level": "L1",
+      "seq": 22,
+      "ts": "2026-11-28T20:02:27Z"
+    },
+    {
+      "by": "C-902",
+      "how": "re-ran price_check.py on the same bytes",
+      "level": "L2",
+      "seq": 24,
+      "ts": "2026-11-28T20:02:27Z"
+    },
+    {
+      "by": "C-903",
+      "how": "reviewed assumptions and arithmetic",
+      "level": "L3",
+      "seq": 25,
+      "ts": "2026-11-28T20:02:27Z"
+    },
+    {
+      "by": "C-900",
+      "how": "founder approved these exact bytes",
+      "level": "L4",
+      "seq": 26,
+      "ts": "2026-11-28T20:02:27Z"
+    }
+  ],
+  "how": "ran price_check.py on the sample sheet: matches",
+  "issued_at": "2026-11-28T20:02:27Z",
+  "ledger": {
+    "hash": "437043c75c64c5d3a3d0fb388e50c70cc1c5e169ffcf8394abe3a89ecf03b9bd",
+    "seq": 26
+  },
+  "level": "L4",
+  "level_name": "founder approved the exact bytes",
+  "stamp_id": "S-0001",
+  "subject": {
+    "kind": "file",
+    "name": "quote-1.txt",
+    "sha256": "dc7caf8ed0b5111437553a02362a9c5567c15528ae1b09cc6cbf591d9a2384f0"
+  },
+  "type": "evidence-stamp"
+}

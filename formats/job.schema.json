@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:federati:spec:0.1:job",
+  "title": "Federati job record (spec v0.1)",
+  "description": "asker (field `patron`: the Seeker, or the Envoy for the Seeker) -> citizen -> output -> stamp. A view of the job.* events on the ledger.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["job_id", "title", "patron", "citizen", "acceptance", "state", "output", "stamp_id", "stamp_level_at_decision", "counted_for_probation", "opened_seq", "ts"],
+  "properties": {
+    "job_id": { "type": "string", "pattern": "^J-[0-9]{4,}$" },
+    "title": { "type": "string", "minLength": 1 },
+    "patron": { "$ref": "urn:federati:spec:0.1:common#/$defs/c_number" },
+    "citizen": { "$ref": "urn:federati:spec:0.1:common#/$defs/c_number" },
+    "acceptance": { "type": "string", "minLength": 1, "description": "Acceptance criteria, written by the asking side before work starts." },
+    "state": { "enum": ["opened", "delivered", "accepted", "rejected"] },
+    "output": { "oneOf": [ { "type": "null" }, { "type": "object", "additionalProperties": false, "required": ["name", "sha256"], "properties": { "name": { "type": "string" }, "sha256": { "$ref": "urn:federati:spec:0.1:common#/$defs/sha256" } } } ] },
+    "stamp_id": { "oneOf": [ { "type": "null" }, { "type": "string", "pattern": "^S-[0-9]{4,}$" } ] },
+    "stamp_level_at_decision": { "oneOf": [ { "type": "null" }, { "$ref": "urn:federati:spec:0.1:common#/$defs/level" } ] },
+    "counted_for_probation": { "type": "boolean" },
+    "opened_seq": { "type": "integer", "minimum": 0 },
+    "ts": { "$ref": "urn:federati:spec:0.1:common#/$defs/timestamp" }
+  }
+}

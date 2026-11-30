@@ -1,0 +1,3 @@
+# Optional: lets verifier/verify.py check the signatures too (without it verify.py checks the hashes and exits with code 3).
+# verifier/verify.mjs (Node 20 or newer) needs nothing.
+cryptography

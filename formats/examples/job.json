@@ -1,0 +1,17 @@
+{
+  "acceptance": "Landed cost per shirt, validity and assumptions listed",
+  "citizen": "C-901",
+  "counted_for_probation": true,
+  "job_id": "J-0001",
+  "opened_seq": 21,
+  "output": {
+    "name": "quote-1.txt",
+    "sha256": "dc7caf8ed0b5111437553a02362a9c5567c15528ae1b09cc6cbf591d9a2384f0"
+  },
+  "patron": "C-950",
+  "stamp_id": "S-0001",
+  "stamp_level_at_decision": "L4",
+  "state": "accepted",
+  "title": "Landed-cost quote, 500 cotton shirts",
+  "ts": "2026-11-28T20:02:27Z"
+}
