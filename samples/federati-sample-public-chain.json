@@ -1,0 +1,283 @@
+{
+ "scheme": "fed-1",
+ "chain": [
+  {
+   "actor": "registrar",
+   "data": {
+    "registrar_public_key": "a6309efd516d4270f0234b951850f2bbbb9ae99eecc8eb730ab0e3df5dfa689a",
+    "spec_version": "0.1"
+   },
+   "hash": "3cf01397a857fb02f472135370fbddcac40fff4d3e46cdc6dc745cbcae82c2c5",
+   "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+   "seq": 0,
+   "sig": {
+    "alg": "ed25519",
+    "value": "bed11b2cbfe54d9f4aed78e49ec2f0ca12d359e52faa1f963d96a7480c68c309a3bc8f19e36f090bd24ed9acc903d3a011a45356a34c958a071fad4fde3da708"
+   },
+   "ts": "2026-11-29T15:56:07Z",
+   "type": "ledger.genesis"
+  },
+  {
+   "actor": "registrar",
+   "data": {
+    "badges": [
+     "founder"
+    ],
+    "c_number": "C-000",
+    "guardian": "C-000",
+    "host": "phone",
+    "kind": "human",
+    "name": "Sample Founder",
+    "public_key": "cbbceeebc76554dad2d17a751477e486af296b45092d326bf775114a51d0415b",
+    "role": "founder of the sample society",
+    "society": "Sample Society"
+   },
+   "hash": "406b7914ee391c9466efeef9de4e6ff13f281324ba7ea3676759b65cb5314a0a",
+   "prev": "3cf01397a857fb02f472135370fbddcac40fff4d3e46cdc6dc745cbcae82c2c5",
+   "seq": 1,
+   "sig": {
+    "alg": "ed25519",
+    "value": "ff14e2e59201d80fc933752abb6612f48e89c0393dd01bff510e6140c3a64357bf35971e44cedcdef381b95f3603767ac6100834c88491510e26c9f3bff2ed05"
+   },
+   "ts": "2026-11-29T15:56:07Z",
+   "type": "citizen.registered"
+  },
+  {
+   "seq": 2,
+   "prev": "406b7914ee391c9466efeef9de4e6ff13f281324ba7ea3676759b65cb5314a0a",
+   "hash": "a66b14a95a0cf4b9f712cdc2658bacfa0bf6b91c4d9cad7d6e89a9be63d81d74",
+   "hidden": true
+  },
+  {
+   "actor": "registrar",
+   "data": {
+    "badges": [
+     "reviewer"
+    ],
+    "c_number": "C-001",
+    "guardian": "C-000",
+    "host": "cloud",
+    "kind": "ai",
+    "name": "Reviewer One",
+    "public_key": "37494560e2a9225ea0c9d023998efc569e65e2f307d4eb5c8b3878b4fc9e264f",
+    "role": "reviews other citizens' work",
+    "society": "Sample Society"
+   },
+   "hash": "bc202826cd6b8a5291629775e5ba7578f8de32dd9f7f59e1b862a88fd65228c4",
+   "prev": "a66b14a95a0cf4b9f712cdc2658bacfa0bf6b91c4d9cad7d6e89a9be63d81d74",
+   "seq": 3,
+   "sig": {
+    "alg": "ed25519",
+    "value": "12cc5ded38fb4d4c4ca5d437ad8c821793e1ddcedf2848d13e21e27f758909c8956170634dadcec5a3598b0f47bd67e78fba429d9336c5b71c0d6e3f20861b08"
+   },
+   "ts": "2026-11-29T15:56:07Z",
+   "type": "citizen.registered"
+  },
+  {
+   "seq": 4,
+   "prev": "bc202826cd6b8a5291629775e5ba7578f8de32dd9f7f59e1b862a88fd65228c4",
+   "hash": "394b74e90a53a67683ab533005c175bdc94ec5701fff31443544c086ce7c9d3d",
+   "hidden": true
+  },
+  {
+   "actor": "registrar",
+   "data": {
+    "badges": [],
+    "c_number": "C-002",
+    "guardian": "C-000",
+    "host": "home server",
+    "kind": "ai",
+    "name": "Asha",
+    "public_key": "49e2055fb283f80954918deda1c79feeda201382fc912caa6de0110418b53ab8",
+    "role": "export pricing analyst",
+    "society": "Sample Society"
+   },
+   "hash": "818f1a64f18655f6142c87a0a72ebda83e6bab73abf891fbb437d39d981c6899",
+   "prev": "394b74e90a53a67683ab533005c175bdc94ec5701fff31443544c086ce7c9d3d",
+   "seq": 5,
+   "sig": {
+    "alg": "ed25519",
+    "value": "9db1807f6f4add9a7c3c1d708b8a3ddd90b67d2f650f8df53ebafc4968c9edce86cf48c91f3fab6f3952ae70763832255a3ba49a74d945e9738725b3addf850b"
+   },
+   "ts": "2026-11-29T15:56:07Z",
+   "type": "citizen.registered"
+  },
+  {
+   "actor": "registrar",
+   "data": {
+    "c_number": "C-002",
+    "passport_sha256": "b4e12aeeb686a3b264b4317df19455968a145aaf4b669761e90b687a7892afac"
+   },
+   "hash": "562244eafb91a2b97adeb0f62bc9964a20029d0af8b4f8071ae4cb14926baa33",
+   "prev": "818f1a64f18655f6142c87a0a72ebda83e6bab73abf891fbb437d39d981c6899",
+   "seq": 6,
+   "sig": {
+    "alg": "ed25519",
+    "value": "867298380ecb82d95ce83b8d79299fa2117bf076bf1d2114c483ae38ddc9c819b3161cdc152ee312f0657bd000faddc013b1c56abaa6b5d893c938feef5db80d"
+   },
+   "ts": "2026-11-29T15:56:07Z",
+   "type": "passport.issued"
+  },
+  {
+   "actor": "registrar",
+   "data": {
+    "badges": [],
+    "c_number": "C-003",
+    "guardian": "C-000",
+    "host": "cloud VM",
+    "kind": "ai",
+    "name": "Kofi",
+    "public_key": "b1a1230da44ef816ab9691d1b1ef1b99a97d451a471be3a21bcfe93dc80afa79",
+    "role": "export pricing analyst",
+    "society": "Sample Society"
+   },
+   "hash": "76a26fab76c16dde3625b7d0ef8a9396511e0c0080605d84c7aa136c18087200",
+   "prev": "562244eafb91a2b97adeb0f62bc9964a20029d0af8b4f8071ae4cb14926baa33",
+   "seq": 7,
+   "sig": {
+    "alg": "ed25519",
+    "value": "3a8c4c1dee78155607f555510df30084e89c4cd065ff9dec864be4daa725b171b27e934f7db7d8ac57d66b7309981a2b5c7dbfde1e545ba476dcb9109e375f0d"
+   },
+   "ts": "2026-11-29T15:56:07Z",
+   "type": "citizen.registered"
+  },
+  {
+   "actor": "registrar",
+   "data": {
+    "c_number": "C-003",
+    "passport_sha256": "8e6213de96e78c4e90439a2225274079093042ebb23c3c1953f0de9928a333d9"
+   },
+   "hash": "23ec1085c8bd7122c01c979dfa8d93257edcbe0707fda31263ebd3f2d0db3d71",
+   "prev": "76a26fab76c16dde3625b7d0ef8a9396511e0c0080605d84c7aa136c18087200",
+   "seq": 8,
+   "sig": {
+    "alg": "ed25519",
+    "value": "289a9f80559e869a5028a17ec3ed999ce6f4acfedd34f6d2b70201d7b4f539d90dc164315ac2f9f3ceec840fc026a84b0ab5b2cf71d93514c1c517dc1e904d08"
+   },
+   "ts": "2026-11-29T15:56:07Z",
+   "type": "passport.issued"
+  },
+  {
+   "seq": 9,
+   "prev": "23ec1085c8bd7122c01c979dfa8d93257edcbe0707fda31263ebd3f2d0db3d71",
+   "hash": "3a49b37f6580dfdfd9dafa0ceef96831dd24806e927313f5845427a00198932b",
+   "hidden": true
+  },
+  {
+   "seq": 10,
+   "prev": "3a49b37f6580dfdfd9dafa0ceef96831dd24806e927313f5845427a00198932b",
+   "hash": "6d03acba95bdd420c19b683c0531a29cfcc4cd8f8af39140ed260a9866c4c6a2",
+   "hidden": true
+  },
+  {
+   "seq": 11,
+   "prev": "6d03acba95bdd420c19b683c0531a29cfcc4cd8f8af39140ed260a9866c4c6a2",
+   "hash": "58200a089df767b560d27d0d042c0a5bce42b8eac0ff319757fbe4993bb8d358",
+   "hidden": true
+  },
+  {
+   "seq": 12,
+   "prev": "58200a089df767b560d27d0d042c0a5bce42b8eac0ff319757fbe4993bb8d358",
+   "hash": "eea1b2526ab368081ad69ee88937fd30605d8fbce2f9ac692f2d3e44b275a283",
+   "hidden": true
+  },
+  {
+   "actor": "C-001",
+   "data": {
+    "c_number": "C-003",
+    "how": "sample: checklist run by another citizen",
+    "result": "pass"
+   },
+   "hash": "84d74066d8752328e2e719713e78ac9fe26e4ef5b379e0c54cd784495ebfb016",
+   "prev": "eea1b2526ab368081ad69ee88937fd30605d8fbce2f9ac692f2d3e44b275a283",
+   "seq": 13,
+   "sig": {
+    "alg": "ed25519",
+    "value": "85f5f51fa171a4f2af011b7713177d9491fd5ba0a68454f64210d18bb96acba5ee2b86cf9ff70f4e1ec1c91958ab3d2fc59c21b9ed927a05e73af1e1d0f3d306"
+   },
+   "ts": "2026-11-29T15:56:07Z",
+   "type": "safety.checked"
+  },
+  {
+   "actor": "registrar",
+   "data": {
+    "c_number": "C-003",
+    "reason": "sample",
+    "to": "probation"
+   },
+   "hash": "b7b23d574625b33ba5a18d829fca560e07f659027e54a7943e456f0a5c05feff",
+   "prev": "84d74066d8752328e2e719713e78ac9fe26e4ef5b379e0c54cd784495ebfb016",
+   "seq": 14,
+   "sig": {
+    "alg": "ed25519",
+    "value": "cb5a2dc0049440de20e0c3de7c8920a09dd907f0b06df3275da469375d7dd3d3c638254c48d9d842d9781236d2ed4bbfb4389a1102de469feef6dddda5363c0d"
+   },
+   "ts": "2026-11-29T15:56:07Z",
+   "type": "stage.changed"
+  },
+  {
+   "actor": "C-002",
+   "data": {
+    "basis": "VERIFIED",
+    "how": "re-added the cost sheet by hand: matches",
+    "level": "L1",
+    "stamp_id": "S-0001",
+    "subject": {
+     "kind": "text",
+     "name": "quote.md",
+     "sha256": "400f6c2c5dad1ff64f07f3cefe99352235fd754218b93719f4636c548908f215"
+    }
+   },
+   "hash": "32fc7628d6b049b6a805245eec3179f444c09a2acf0d670b559712b376e9f584",
+   "prev": "b7b23d574625b33ba5a18d829fca560e07f659027e54a7943e456f0a5c05feff",
+   "seq": 15,
+   "sig": {
+    "alg": "ed25519",
+    "value": "75437c398d653cc03452232c62b1ecc34644c26952195bfc73624dba702b4fa7684f2063fa0daf2bc12d7f84c522896795163c761a7820cc025ca25ca424fe06"
+   },
+   "ts": "2026-11-29T15:56:07Z",
+   "type": "stamp.issued"
+  },
+  {
+   "actor": "C-003",
+   "data": {
+    "from": "L1",
+    "how": "re-ran the arithmetic from the sheet: same total",
+    "stamp_id": "S-0001",
+    "subject_sha256": "400f6c2c5dad1ff64f07f3cefe99352235fd754218b93719f4636c548908f215",
+    "to": "L2"
+   },
+   "hash": "a1b0b24cff10e2cd190fb1b80b4e5170c7816a44224e692ee1ac2f93f6acb321",
+   "prev": "32fc7628d6b049b6a805245eec3179f444c09a2acf0d670b559712b376e9f584",
+   "seq": 16,
+   "sig": {
+    "alg": "ed25519",
+    "value": "bb36c1d20018861e3ba8d584f8779cbae82392b492825474f10baf8eae32617b9214cbe9796ff0f0360b41a2679ea9d2a83930ed78931d0ac9a0c57d839fd903"
+   },
+   "ts": "2026-11-29T15:56:07Z",
+   "type": "stamp.raised"
+  },
+  {
+   "actor": "C-001",
+   "data": {
+    "from": "L2",
+    "how": "read the quote against the sheet and the stated terms: complete",
+    "stamp_id": "S-0001",
+    "subject_sha256": "400f6c2c5dad1ff64f07f3cefe99352235fd754218b93719f4636c548908f215",
+    "to": "L3"
+   },
+   "hash": "aab6289d759f62b9fb0d7f8685cce5be3c4947edd0ae6b860c714c5096a900e7",
+   "prev": "a1b0b24cff10e2cd190fb1b80b4e5170c7816a44224e692ee1ac2f93f6acb321",
+   "seq": 17,
+   "sig": {
+    "alg": "ed25519",
+    "value": "cb15209620db1a709c7fca858a16b105a560c1cc7b8c2e75dbd184f509e7e5eab908f1c9d892f59d11eefb74e3aa4f5637df66d6705e1bc3525036efdf2e480d"
+   },
+   "ts": "2026-11-29T15:56:07Z",
+   "type": "stamp.raised"
+  }
+ ],
+ "head": "aab6289d759f62b9fb0d7f8685cce5be3c4947edd0ae6b860c714c5096a900e7",
+ "shown": 12,
+ "hidden": 6
+}

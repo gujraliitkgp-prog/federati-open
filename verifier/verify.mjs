@@ -18,9 +18,13 @@ export function canonical(v) {
 }
 export const sha256Hex = async (text) => hex(await subtle.digest("SHA-256", enc.encode(text)));
 
-/** Verify a fed-1 chain.  @returns {{ok:boolean, hashes:number, signatures:number, signaturesChecked:boolean, from:number, to:number, problems:string[]}} */
-export async function verifyFedChain(events) {
-  const out = { ok: false, hashes: 0, signatures: 0, signaturesChecked: true, from: 0, to: 0, problems: [] };
+/** Verify a fed-1 chain.  A LIVE public record shows private events as hash-only STUBS {seq, prev, hash, hidden: true}: no content and no signature.  A stub is
+ *  checked by its place in the chain only: it must carry exactly those four fields, its `prev` must be the hash before it, and its `hash` must be the `prev` of the
+ *  event after it (for the last event: the `head` the file states, passed as the second argument).  Its content is never recomputed (there is none) and no signature
+ *  is checked for it (there is none).  Every event that IS shown gets the full check.
+ *  @returns {{ok:boolean, hashes:number, hidden:number, unverifiable:number, signatures:number, signaturesChecked:boolean, from:number, to:number, problems:string[]}} */
+export async function verifyFedChain(events, head) {
+  const out = { ok: false, hashes: 0, hidden: 0, unverifiable: 0, signatures: 0, signaturesChecked: true, from: 0, to: 0, problems: [] };
   if (!Array.isArray(events) || events.length === 0) { out.problems.push("no events to check"); return out; }
   out.from = events[0].seq; out.to = events[events.length - 1].seq;
   let prev = GENESIS_PREV; const pubs = {};
@@ -28,6 +32,10 @@ export async function verifyFedChain(events) {
     const at = `event ${ev && ev.seq}`;
     if (!ev || ev.seq !== i || !SHA.test(ev.hash || "") || !SHA.test(ev.prev || "")) { out.problems.push(`${at}: malformed entry or a gap in the numbering`); break; }
     if (ev.prev !== prev) { out.problems.push(`${at}: does not link to the event before it`); break; }
+    if (ev.hidden === true) {                                   // a private event: only its place in the chain is shown
+      if (Object.keys(ev).sort().join() !== "hash,hidden,prev,seq" || i === 0) { out.problems.push(`${at}: a hidden entry must carry only seq, prev and hash (and cannot be the first event)`); break; }
+      out.hidden++; prev = ev.hash; continue;
+    }
     const body = Object.assign({}, ev); delete body.hash; delete body.sig;
     let h; try { h = await sha256Hex(canonical(body)); } catch (e) { out.problems.push(`${at}: ${e.message}`); break; }
     if (h !== ev.hash) { out.problems.push(`${at}: the hash does not match the content (it was changed)`); break; }
@@ -36,6 +44,7 @@ export async function verifyFedChain(events) {
     if (ev.type === "citizen.registered") pubs[ev.data.c_number] = ev.data.public_key;
     if (ev.sig) {
       if (!out.signaturesChecked) { prev = ev.hash; continue; }
+      if (!pubs[ev.actor]) { out.unverifiable++; prev = ev.hash; continue; }     // the signer's key sits in an event that is not shown: counted, never silently passed
       try {
         const key = await subtle.importKey("raw", unhex(pubs[ev.actor] || ""), { name: "Ed25519" }, false, ["verify"]);
         if (!(await subtle.verify({ name: "Ed25519" }, key, unhex(ev.sig.value), unhex(ev.hash)))) { out.problems.push(`${at}: the signature does not verify`); break; }
@@ -44,6 +53,7 @@ export async function verifyFedChain(events) {
     }
     prev = ev.hash;
   }
+  if (out.problems.length === 0 && head != null && head !== prev) out.problems.push(`the last event's hash is not the head the file states (${String(head).slice(0, 12)})`);
   out.ok = out.problems.length === 0;
   return out;
 }
@@ -66,12 +76,13 @@ if (typeof process !== "undefined" && process.argv && process.argv[1] && import.
   const file = process.argv[2];
   if (!file) { console.error("usage: node verify.mjs <file>"); process.exit(2); }
   const text = readFileSync(file, "utf8");
-  let events;
-  try { const j = JSON.parse(text); events = Array.isArray(j) ? j : (j.chain || j.events); }
+  let events, head = null;
+  try { const j = JSON.parse(text); events = Array.isArray(j) ? j : (j.chain || j.events); if (!Array.isArray(j)) head = j.head || null; }
   catch { events = text.split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l)); }
-  const r = await verifyFedChain(events);
+  const r = await verifyFedChain(events, head);
   if (r.ok) {
-    console.log(`INTACT: ${r.hashes} events, hashes and links recomputed, ` + (r.signaturesChecked ? `${r.signatures} signatures verified` : "signatures NOT checked (no Ed25519 in this runtime)") + `, head ${events[events.length - 1].hash.slice(0, 12)}`);
+    const what = r.hidden ? `${events.length} events, ${r.hashes} public re-hashed, ${r.hidden} private checked by link only (hash-only, no content, no signature)` : `${r.hashes} events, hashes and links recomputed`;
+    console.log(`INTACT: ${what}, ` + (r.signaturesChecked ? `${r.signatures} signatures verified` : "signatures NOT checked (no Ed25519 in this runtime)") + (r.unverifiable ? `, ${r.unverifiable} not checkable (the signer's key is in a private event)` : "") + `, head ${events[events.length - 1].hash.slice(0, 12)}`);
     process.exit(0);
   }
   console.log("BROKEN: " + r.problems[0]); process.exit(1);
