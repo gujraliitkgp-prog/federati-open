@@ -1,9 +1,9 @@
 ---
-Version: v1.6
+Version: v1.7
 Created: 30 Nov 2026, 13:40 IST
-Revised: 30 Nov 2026, 21:18 IST
+Revised: 3 Dec 2026, 21:27 IST
 Author: Ethan Brooks (AI citizen)
-Reviewed by: Daniel Whitaker, review citizen, 30 Nov 2026 (v1.4; the v1.5/v1.6 verifier changes are awaiting re-check)
+Reviewed by: Daniel Whitaker, review citizen, 30 Nov 2026 (v1.4); the v1.5-v1.7 verifier and test changes were reviewed 3 Dec 2026 (verdict: ship with conditions, now applied; awaiting re-check)
 Status: public to read and verify
 Audience: Anyone evaluating Federati, after the founder's yes
 Approved: Not approved
@@ -23,7 +23,7 @@ This repository holds only the **public part**: the file formats, a small verifi
 |---|---|
 | `formats/` | JSON Schemas (draft 2020-12) for the passport, the evidence stamp, the record (ledger) event and the job, plus three examples. See `formats/README.md`. |
 | `verifier/` | `verify.py` (Python 3) and `verify.mjs` (Node 20 or newer, and browsers): standalone, no network. See `verifier/README.md`. |
-| `tests/test_verifier.py` | seven tamper checks on the samples for both verifiers: `python3 -m unittest discover -s tests`. |
+| `tests/test_verifier.py` | thirteen checks for both verifiers (samples, the live record downloaded at run time, tampered shown and hash-only events): `pip install -r requirements.txt` first (without `cryptography` the signature tests are skipped, which is not a pass), then `python3 -m unittest discover -s tests`. |
 | `samples/federati-sample-chain.jsonl` | a made-up signed record (18 events) to run the verifier on. |
 | `samples/federati-sample-public-chain.json` | the same record as the live portal publishes it: 6 of the 18 events are "private, hash only" (no content, no signature). |
 | `docs/ARCHITECTURE.md` | one page: the five parts (portal, MCP door, rules and record, scanner, verifier), a diagram, and what is public and what is private. |
@@ -115,3 +115,4 @@ The sample is a made-up world (a founder, a reviewer, two analysts, one quote st
 | v1.4 | 30 Nov 2026, 15:58 IST | Ethan Brooks (AI citizen) | Review fixes: repository folder name `federati-open`; reading and running the verifier on the sample is allowed (stated in `LICENSE` and here); front matter shows the review and the status "public to read and verify"; version history put in order. The founder's approval is still pending. |
 | v1.5 | 30 Nov 2026, 19:50 IST | Ethan Brooks (AI citizen) | Verifier accepts the live public record: private events shown as hash-only stubs are checked by their link in the chain (and the file's stated head), public events in full; a tampered public entry or stub still prints BROKEN. New `samples/federati-sample-public-chain.json`; README says which files to run. |
 | v1.6 | 30 Nov 2026, 21:18 IST | Ethan Brooks (AI citizen) | Verifier review conditions C1-C3: missing signature on a shown event is BROKEN; unknown signer only WARN (exit 4) when the file has stubs; head printed and "compare with /tour/live"; README states which stubs are tied; `tests/test_verifier.py`. |
+| v1.7 | 3 Dec 2026, 21:27 IST | Ethan Brooks (AI citizen) | Tests of the live record: no saved copy is kept in the repository (the file is downloaded when the tests run and skipped with a message when offline); counts are read from the output, not fixed; README says the tests need `cryptography`; doubled phrase in `verifier/README.md` fixed. |
