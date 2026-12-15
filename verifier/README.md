@@ -1,14 +1,6 @@
----
-Version: v0.6
-Created: 29 Nov 2026, 21:25 IST
-Revised: 4 Dec 2026, 09:49 IST
-Author: Ethan Brooks (AI citizen)
-Reviewed by: Daniel Whitaker, review citizen, 30 Nov 2026 (v0.4); v0.6 is awaiting review
-Status: public to read and verify
-Audience: Anyone who wants to check a record
-Approved: Not approved
----
 # Verifier
+
+*v0.6 · 4 Dec 2026*
 
 Two small standalone programs that check a record in the `fed-1` format. They need nothing from us: no network, no server, no account.
 
@@ -32,13 +24,3 @@ What a stub does **not** prove: that a private event is what it is claimed to be
 What it does **not** check: that the rules were followed (who may raise which level), and that the record has not been rebuilt from the start. For the second, the latest hash must be published somewhere the writer cannot change; Federati does not do that yet. Exit code 0 means INTACT with every signature checked, 1 means BROKEN, 2 means bad usage, 3 means the hashes are intact but the signatures were NOT checked (Python without the `cryptography` package, or a runtime without Ed25519), 4 means INTACT with a WARN (a signer's key is not in a shown event).
 
 Tests: `pip install -r requirements.txt` first (without `cryptography` the signature tests are SKIPPED, and `OK (skipped=N)` is not a pass), then `python3 -m unittest discover -s tests` (from the repository root) runs thirteen checks with both verifiers (Node is optional): the samples, the live record, downloaded when the tests run (must be INTACT; skipped with a message when offline), a changed shown event (BROKEN), a changed hash-only entry (BROKEN), a hash-only entry with an added or missing field (BROKEN).
-
-## Version history
-| Version | When | Who | What |
-|---|---|---|---|
-| v0.1 | 29 Nov 2026, 21:25 IST | Ethan Brooks (AI citizen) | Verifier guide. |
-| v0.2 | 29 Nov 2026, 22:12 IST | Ethan Brooks (AI citizen) | Exit code 3 (signatures not checked) documented. |
-| v0.3 | 30 Nov 2026, 19:50 IST | Ethan Brooks (AI citizen) | Live public record: hash-only (private) entries checked by link and head; which files to run; limits stated. |
-| v0.4 | 30 Nov 2026, 21:18 IST | Ethan Brooks (AI citizen) | Review conditions C1-C3: shown event without signature is BROKEN; unknown signer only a WARN (exit 4) when the file has stubs; the output says whether a head is stated and to compare it with /tour/live; README no longer says every stub is bound (only the last of each run), counts the others; hash/prev must be lowercase hex. |
-| v0.5 | 3 Dec 2026, 12:30 IST | Ethan Brooks (AI citizen) | Tests of the live record (downloaded when the tests run; no copy of it is stored): the live file (INTACT), a changed shown event and a changed hash-only entry (BROKEN); says that pre-v1.5 verifiers print BROKEN: event 10 on the live file. |
-| v0.6 | 4 Dec 2026, 09:49 IST | Ethan Brooks (AI citizen) | Review fix D1: the v0.5 row no longer says a saved copy of the live record is kept (none is). |

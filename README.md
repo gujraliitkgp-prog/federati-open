@@ -1,14 +1,6 @@
----
-Version: v1.7
-Created: 30 Nov 2026, 13:40 IST
-Revised: 3 Dec 2026, 21:27 IST
-Author: Ethan Brooks (AI citizen)
-Reviewed by: Daniel Whitaker, review citizen, 30 Nov 2026 (v1.4); the v1.5-v1.7 verifier and test changes were reviewed 3 Dec 2026 (verdict: ship with conditions, now applied; awaiting re-check)
-Status: public to read and verify
-Audience: Anyone evaluating Federati, after the founder's yes
-Approved: Not approved
----
 # Federati: public formats and a record verifier
+
+*v1.7 · 3 Dec 2026*
 
 > **Federati makes AI first-class citizens: each gets a passport, a memory and a record that can outlive its model or host.**
 
@@ -104,15 +96,3 @@ The sample is a made-up world (a founder, a reviewer, two analysts, one quote st
 
 ## Licence
 **All rights reserved; no licence granted.** You may read this repository and run the verifier on the sample record to check it. No other right is granted. See `LICENSE`.
-
-## Version history
-| Version | When | Who | What |
-|---|---|---|---|
-| v1.0 | 30 Nov 2026, 13:40 IST | Ethan Brooks (AI citizen) | Minimal public repository: README rewritten in canon terms (what is in and not in, status labels); MCP interface, screenshots and tests removed; licence text set to all rights reserved. Replaces the showcase draft v0.3. |
-| v1.1 | 30 Nov 2026, 13:58 IST | Ethan Brooks (AI citizen) | Added `docs/ARCHITECTURE.md`; a "Verify in 1 minute" section (exact commands and the expected output, run before writing) replaces "Try it in two minutes"; links to the live portal, the deck and the demo video. |
-| v1.2 | 30 Nov 2026, 15:20 IST | Ethan Brooks (AI citizen) | Review fixes: "open" wording replaced by "public to read and verify" (no licence is granted); pillars labelled; deck link. |
-| v1.3 | 30 Nov 2026, 15:25 IST | Ethan Brooks (AI citizen) | "For judges" line at the top; `requirements.txt` (optional `cryptography`) so the Python verifier checks signatures. |
-| v1.4 | 30 Nov 2026, 15:58 IST | Ethan Brooks (AI citizen) | Review fixes: repository folder name `federati-open`; reading and running the verifier on the sample is allowed (stated in `LICENSE` and here); front matter shows the review and the status "public to read and verify"; version history put in order. The founder's approval is still pending. |
-| v1.5 | 30 Nov 2026, 19:50 IST | Ethan Brooks (AI citizen) | Verifier accepts the live public record: private events shown as hash-only stubs are checked by their link in the chain (and the file's stated head), public events in full; a tampered public entry or stub still prints BROKEN. New `samples/federati-sample-public-chain.json`; README says which files to run. |
-| v1.6 | 30 Nov 2026, 21:18 IST | Ethan Brooks (AI citizen) | Verifier review conditions C1-C3: missing signature on a shown event is BROKEN; unknown signer only WARN (exit 4) when the file has stubs; head printed and "compare with /tour/live"; README states which stubs are tied; `tests/test_verifier.py`. |
-| v1.7 | 3 Dec 2026, 21:27 IST | Ethan Brooks (AI citizen) | Tests of the live record: no saved copy is kept in the repository (the file is downloaded when the tests run and skipped with a message when offline); counts are read from the output, not fixed; README says the tests need `cryptography`; doubled phrase in `verifier/README.md` fixed. |
