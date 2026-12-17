@@ -114,7 +114,7 @@ class Tamper(unittest.TestCase):
         return p
 
 
-LIVE_URL = os.environ.get("FEDERATI_LIVE_URL", "https://portal-federati.lamaconsultants.com/tour/live/chain.json")
+LIVE_URL = os.environ.get("FEDERATI_LIVE_URL", "https://federati.dev/api/record/chain")
 
 
 def _cli(events_or_path, head=None):
@@ -151,7 +151,7 @@ def _download_live():
 
 @unittest.skipUnless(HAVE_CRYPTO, "needs the cryptography package (pip install -r requirements.txt); without it these tests are SKIPPED, not passed")
 class LiveRecord(unittest.TestCase):
-    """The live record, https://portal-federati.lamaconsultants.com/tour/live/chain.json, downloaded when the tests run (skipped with a message when offline).
+    """The live record, https://federati.dev/api/record/chain, downloaded when the tests run (skipped with a message when offline).
     It grows, so the checks are about its shape, not fixed counts."""
 
     @classmethod

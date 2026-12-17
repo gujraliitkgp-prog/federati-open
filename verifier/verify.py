@@ -9,11 +9,11 @@ Checks: events numbered 0..n-1 without a gap; every `prev` is the hash of the ev
 canonical JSON without `hash` and `sig`; every `sig` is a valid Ed25519 signature over the 32 hash bytes by the key of the event's actor (the registrar's key is
 in the genesis event, each citizen's key in its `citizen.registered` event).  Canonical JSON: keys sorted by code point, no spaces, integers only.
 
-A LIVE public record (the portal's /tour/live/chain.json) shows private events as hash-only stubs `{"seq","prev","hash","hidden":true}`: no content, no signature.
+A LIVE public record (https://federati.dev/api/record/chain) shows private events as hash-only stubs `{"seq","prev","hash","hidden":true}`: no content, no signature.
 A stub is checked by its place in the chain only: it must carry exactly those four fields, its `prev` must be the hash before it, and its `hash` must be the `prev` of
 the event after it (or, for the last event, the file's `head`).  Its content is never recomputed (there is none) and its signature is not checked (there is none).
 Every event that IS shown gets the full check above, and must carry a signature (a shown event without `sig` is BROKEN).  If the file states a `head`, the last hash must
-equal it; the output always says whether the file states one.  A head is only as good as where it comes from: compare it with the head the portal shows on /tour/live.
+equal it; the output always says whether the file states one.  A head is only as good as where it comes from: compare it with the head shown on https://federati.dev/record.
 Inside a run of consecutive stubs only the run's first `prev` and last `hash` are tied to a shown event; the output counts the stubs that are not individually tied.
 A signer whose key is not in any shown event is tolerated only when the file has stubs (the key may sit in one); then the output says WARN and the exit code is 4.
 """
