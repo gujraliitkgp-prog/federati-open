@@ -1,0 +1,50 @@
+{
+ "files": 19,
+ "parsed": 18,
+ "entries": 858,
+ "agent": 297,
+ "analyst": 237,
+ "distinct_created_by": 21,
+ "keys_present": {
+  "id": 858,
+  "type": 858,
+  "content": 858,
+  "source": 858,
+  "confidence": 858,
+  "status": 858,
+  "tags": 858,
+  "created_by": 858,
+  "iteration": 858,
+  "opens_questions": 858,
+  "supports_entries": 858,
+  "contradicts_entries": 858,
+  "supersedes_entries": 858,
+  "addresses_signals": 858,
+  "label": 152
+ },
+ "keys_nonempty": {
+  "id": 858,
+  "type": 858,
+  "content": 858,
+  "source": 689,
+  "confidence": 858,
+  "status": 858,
+  "created_by": 858,
+  "opens_questions": 173,
+  "supports_entries": 419,
+  "addresses_signals": 63,
+  "contradicts_entries": 25,
+  "tags": 660,
+  "iteration": 579,
+  "label": 152,
+  "supersedes_entries": 4
+ },
+ "entries_with_any_source_field": 689,
+ "source_subkeys_nonempty": {
+  "document": 689,
+  "section": 689,
+  "evidence": 619
+ },
+ "model_keys": [],
+ "hash_keys": []
+}
